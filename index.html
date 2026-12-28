@@ -394,7 +394,7 @@
 
     /* Galeri */
     .gallery-wrap {
-      height: 240px;
+      height: 250px;
       overflow: hidden;
       border-bottom: var(--border);
       background: var(--lavender);
@@ -586,19 +586,10 @@
     /* Footer */
     footer {
       text-align: center;
-      padding: 28px 20px 84px;
+      padding: 28px 20px 44px;
       font-weight: 700;
       font-size: 0.88rem;
       color: var(--muted);
-    }
-
-    /* Tombol Ganti Foto */
-    .floating-photo-btn {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      z-index: 150;
-      background: var(--pink);
     }
 
     /* Modal */
@@ -624,31 +615,6 @@
 
     .modal-content {
       padding: 22px;
-    }
-
-    .upload-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin: 14px 0 20px;
-    }
-
-    .upload-item {
-      background: var(--bg);
-      border: 2px solid var(--ink);
-      border-radius: 12px;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 0.88rem;
-    }
-
-    .upload-item input[type="file"] {
-      max-width: 210px;
-      font-size: 0.78rem;
     }
 
     .toast {
@@ -730,7 +696,7 @@
         <div class="level-pill pixel-font">★ PLAYER 1 READY</div>
         <h1 class="pixel-font">
           Membangun dunia digital yang
-          <span class="highlight">seru & berdampak!</span>
+          <span class="highlight">seru &amp; berdampak!</span>
         </h1>
         <p>
           Halo! Saya <strong>Dewi Aprillia Harahap (Liya)</strong> — Mahasiswa S1 Sistem Informasi,
@@ -755,7 +721,7 @@
         </div>
         <div class="profile-body">
           <div class="avatar-frame">
-            <img id="img-profil" src="img/profil.jpg" alt="Foto Profil Dewi Aprillia" class="profile-img" />
+            <img src="profil.jpeg" alt="Foto Profil Dewi Aprillia" class="profile-img" />
           </div>
           <div class="player-name">Dewi Aprillia Harahap</div>
           <div class="player-class">UI/UX &amp; System Analyst</div>
@@ -791,11 +757,11 @@
       <div class="grid-3">
         <div class="retro-window">
           <div class="window-bar" style="background: var(--pink);">
-            <span class="pixel-font">IMG_01.JPG</span>
+            <span class="pixel-font">IMG_01.JPEG</span>
             <div class="win-dots"><span class="dot dot-1"></span><span class="dot dot-2"></span><span class="dot dot-3"></span></div>
           </div>
           <div class="gallery-wrap">
-            <img id="img-foto1" src="img/foto1.jpg" alt="Foto Pribadi 1" class="gallery-img" />
+            <img src="foto1.jpeg" alt="Foto Pribadi 1" class="gallery-img" />
           </div>
           <div class="card-body">
             <h3>Momen &amp; Aktivitas Kampus</h3>
@@ -805,11 +771,11 @@
 
         <div class="retro-window">
           <div class="window-bar" style="background: var(--mint);">
-            <span class="pixel-font">IMG_02.JPG</span>
+            <span class="pixel-font">IMG_02.JPEG</span>
             <div class="win-dots"><span class="dot dot-1"></span><span class="dot dot-2"></span><span class="dot dot-3"></span></div>
           </div>
           <div class="gallery-wrap">
-            <img id="img-foto2" src="img/foto2.jpg" alt="Foto Pribadi 2" class="gallery-img" />
+            <img src="foto2.jpeg" alt="Foto Pribadi 2" class="gallery-img" />
           </div>
           <div class="card-body">
             <h3>Eksplorasi UI/UX &amp; Desain</h3>
@@ -819,11 +785,11 @@
 
         <div class="retro-window">
           <div class="window-bar" style="background: var(--sky);">
-            <span class="pixel-font">IMG_03.JPG</span>
+            <span class="pixel-font">IMG_03.JPEG</span>
             <div class="win-dots"><span class="dot dot-1"></span><span class="dot dot-2"></span><span class="dot dot-3"></span></div>
           </div>
           <div class="gallery-wrap">
-            <img id="img-foto3" src="img/foto3.jpg" alt="Foto Pribadi 3" class="gallery-img" />
+            <img src="foto3.jpeg" alt="Foto Pribadi 3" class="gallery-img" />
           </div>
           <div class="card-body">
             <h3>Pengabdian &amp; Dokumentasi KKN</h3>
@@ -1088,46 +1054,6 @@
     &copy; 2026 Dewi Aprillia Harahap (Liya) • Retro Pastel Edition ✨
   </footer>
 
-  <!-- Tombol Ganti Foto Langsung -->
-  <button class="btn floating-photo-btn" onclick="openPhotoModal()">📷 Ganti Foto Saya</button>
-
-  <!-- Modal Ganti Foto -->
-  <div class="modal-overlay" id="photoModal">
-    <div class="retro-window modal-box">
-      <div class="window-bar" style="background: var(--pink);">
-        <span class="pixel-font">UPLOAD_PHOTO.EXE</span>
-        <button onclick="closePhotoModal()" style="background:none;border:none;font-weight:800;font-size:1.2rem;cursor:pointer;">&times;</button>
-      </div>
-      <div class="modal-content">
-        <p style="font-size:0.9rem; font-weight:600; color:var(--muted);">
-          Pilih foto dari laptop Anda. Foto langsung tampil dan tersimpan otomatis di browser ini.
-        </p>
-        <div class="upload-list">
-          <div class="upload-item">
-            <span>Foto Profil</span>
-            <input type="file" accept="image/*" onchange="uploadPhoto(event, 'profil')" />
-          </div>
-          <div class="upload-item">
-            <span>Galeri Foto 1</span>
-            <input type="file" accept="image/*" onchange="uploadPhoto(event, 'foto1')" />
-          </div>
-          <div class="upload-item">
-            <span>Galeri Foto 2</span>
-            <input type="file" accept="image/*" onchange="uploadPhoto(event, 'foto2')" />
-          </div>
-          <div class="upload-item">
-            <span>Galeri Foto 3</span>
-            <input type="file" accept="image/*" onchange="uploadPhoto(event, 'foto3')" />
-          </div>
-        </div>
-        <div style="display:flex; justify-content:space-between; gap:10px;">
-          <button class="btn btn-white" onclick="resetPhotos()">Reset Foto</button>
-          <button class="btn btn-mint" onclick="closePhotoModal()">Selesai</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Modal Detail Proyek -->
   <div class="modal-overlay" id="projectModal">
     <div class="retro-window modal-box">
@@ -1150,78 +1076,6 @@
   <div class="toast" id="toast">Berhasil!</div>
 
   <script>
-    function createPlaceholder(label, bg1, bg2) {
-      return (
-        "data:image/svg+xml;utf8," +
-        encodeURIComponent(
-          `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450">
-            <defs>
-              <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="${bg1}"/>
-                <stop offset="100%" stop-color="${bg2}"/>
-              </linearGradient>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#g)"/>
-            <rect x="24" y="24" width="552" height="402" fill="none" stroke="#231942" stroke-width="6" stroke-dasharray="12 8"/>
-            <text x="50%" y="47%" fill="#231942" font-family="Courier New, monospace" font-size="26" font-weight="700" text-anchor="middle">${label}</text>
-            <text x="50%" y="58%" fill="#231942" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Klik "Ganti Foto Saya" di kiri bawah</text>
-          </svg>`
-        )
-      );
-    }
-
-    const photoKeys = [
-      { key: "profil", id: "img-profil", label: "PLAYER AVATAR", bg1: "#ffb3e6", bg2: "#ffe98a", fallbackPath: "img/profil.jpg" },
-      { key: "foto1", id: "img-foto1", label: "FOTO PRIBADI 1", bg1: "#8ef5c0", bg2: "#93dcff", fallbackPath: "img/foto1.jpg" },
-      { key: "foto2", id: "img-foto2", label: "FOTO PRIBADI 2", bg1: "#d3c2ff", bg2: "#ffb3e6", fallbackPath: "img/foto2.jpg" },
-      { key: "foto3", id: "img-foto3", label: "FOTO PRIBADI 3", bg1: "#ffe98a", bg2: "#ffc799", fallbackPath: "img/foto3.jpg" },
-    ];
-
-    photoKeys.forEach(({ key, id, label, bg1, bg2, fallbackPath }) => {
-      const imgEl = document.getElementById(id);
-      const saved = localStorage.getItem("retro_photo_" + key);
-      imgEl.onerror = () => {
-        imgEl.onerror = null;
-        imgEl.src = createPlaceholder(label, bg1, bg2);
-      };
-      imgEl.src = saved ? saved : fallbackPath;
-    });
-
-    function uploadPhoto(event, key) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const dataUrl = e.target.result;
-        document.getElementById("img-" + key).src = dataUrl;
-        try {
-          localStorage.setItem("retro_photo_" + key, dataUrl);
-        } catch (err) {}
-        showToast("★ Foto berhasil dipasang!");
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function resetPhotos() {
-      photoKeys.forEach(({ key, id, label, bg1, bg2, fallbackPath }) => {
-        localStorage.removeItem("retro_photo_" + key);
-        const imgEl = document.getElementById(id);
-        imgEl.onerror = () => {
-          imgEl.onerror = null;
-          imgEl.src = createPlaceholder(label, bg1, bg2);
-        };
-        imgEl.src = fallbackPath;
-      });
-      showToast("Foto di-reset ke awal.");
-    }
-
-    function openPhotoModal() {
-      document.getElementById("photoModal").classList.add("show");
-    }
-    function closePhotoModal() {
-      document.getElementById("photoModal").classList.remove("show");
-    }
-
     // Menu Mobile
     const menuBtn = document.getElementById("menuBtn");
     const mobileMenu = document.getElementById("mobileMenu");
@@ -1241,10 +1095,8 @@
       document.getElementById("projectModal").classList.remove("show");
     }
 
-    document.querySelectorAll(".modal-overlay").forEach((overlay) => {
-      overlay.addEventListener("click", function (e) {
-        if (e.target === this) this.classList.remove("show");
-      });
+    document.getElementById("projectModal").addEventListener("click", function (e) {
+      if (e.target === this) closeModal();
     });
 
     // Toast
