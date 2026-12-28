@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEWI APRILLIA — Retro Pastel Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fff8fc;
+      --grid-line: rgba(196, 181, 253, 0.35);
+      --ink: #231942;
+      --muted: #5b4e7a;
+      --white: #ffffff;
+
+      /* Palet Pastel Cerah */
+      --pink: #ffb3e6;
+      --mint: #8ef5c0;
+      --sky: #93dcff;
+      --yellow: #ffe98a;
+      --lavender: #d3c2ff;
+      --peach: #ffc799;
+
+      --border: 3px solid var(--ink);
+      --shadow: 6px 6px 0px var(--ink);
+      --shadow-sm: 4px 4px 0px var(--ink);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Quicksand", "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .pixel-font {
+      font-family: "Press Start 2P", "Courier New", monospace;
+      letter-spacing: 0.5px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar Retro */
+    header {
+      position: sticky;
+      top: 12px;
+      z-index: 100;
+      padding: 0 16px;
+    }
+
+    .nav-bar {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: var(--yellow);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      border-radius: 16px;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+
+    .brand-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      background: var(--pink);
+      border: var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: 0.15s;
+    }
+
+    .nav-links a:hover {
+      background: var(--white);
+      outline: 2px solid var(--ink);
+    }
+
+    /* Tombol Retro */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s;
+      color: var(--ink);
+    }
+
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--ink);
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    .btn-mint { background: var(--mint); }
+    .btn-pink { background: var(--pink); }
+    .btn-sky { background: var(--sky); }
+    .btn-white { background: var(--white); }
+
+    .menu-toggle {
+      display: none;
+      background: var(--white);
+      border: var(--border);
+      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .mobile-menu {
+      display: none;
+      max-width: 1100px;
+      margin: 10px auto 0;
+      background: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      border-radius: 16px;
+      padding: 16px;
+      flex-direction: column;
+      gap: 10px;
+      font-weight: 700;
+    }
+
+    .mobile-menu.show {
+      display: flex;
+    }
+
+    /* Kartu Gaya Window Retro */
+    .retro-window {
+      background: var(--white);
+      border: var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.18s;
+    }
+
+    .retro-window:hover {
+      transform: translateY(-4px);
+    }
+
+    .window-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      border-bottom: var(--border);
+      font-size: 0.65rem;
+    }
+
+    .win-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+    }
+
+    .dot-1 { background: var(--pink); }
+    .dot-2 { background: var(--yellow); }
+    .dot-3 { background: var(--mint); }
+
+    /* Section */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      margin-bottom: 34px;
+    }
+
+    .section-badge {
+      display: inline-block;
+      background: var(--lavender);
+      border: var(--border);
+      box-shadow: 3px 3px 0px var(--ink);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      line-height: 1.45;
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .level-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--mint);
+      border: var(--border);
+      box-shadow: 3px 3px 0px var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 1.85rem;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .highlight {
+      background: var(--pink);
+      padding: 2px 8px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    .hero p {
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Player Profile Card */
+    .profile-body {
+      padding: 24px;
+      text-align: center;
+    }
+
+    .avatar-frame {
+      width: 136px;
+      height: 136px;
+      margin: 0 auto 16px;
+      padding: 6px;
+      background: var(--yellow);
+      border: var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .profile-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid var(--ink);
+      display: block;
+      background: var(--sky);
+    }
+
+    .player-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .player-class {
+      display: inline-block;
+      margin-top: 6px;
+      background: var(--sky);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .player-loc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin: 8px 0 18px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      border: var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      box-shadow: 3px 3px 0px var(--ink);
+    }
+
+    .stat-num {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    /* Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    /* Galeri */
+    .gallery-wrap {
+      height: 240px;
+      overflow: hidden;
+      border-bottom: var(--border);
+      background: var(--lavender);
+    }
+
+    .gallery-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s;
+    }
+
+    .retro-window:hover .gallery-img {
+      transform: scale(1.06);
+    }
+
+    .card-body {
+      padding: 18px 20px;
+    }
+
+    .card-body h3 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .card-body p {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Timeline Pendidikan */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .edu-card {
+      padding: 22px 24px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .edu-badge {
+      flex-shrink: 0;
+      min-width: 128px;
+      text-align: center;
+      background: var(--pink);
+      border: var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.68rem;
+      box-shadow: 3px 3px 0px var(--ink);
+    }
+
+    /* Proyek / Quest Log */
+    .quest-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: calc(100% - 41px);
+    }
+
+    .quest-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .link-detail {
+      margin-top: 18px;
+      align-self: flex-start;
+    }
+
+    /* Skills / XP Bar */
+    .skill-body {
+      padding: 22px;
+    }
+
+    .skill-row {
+      margin-bottom: 18px;
+    }
+
+    .skill-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .xp-track {
+      width: 100%;
+      height: 18px;
+      background: var(--bg);
+      border: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 2px;
+    }
+
+    .xp-fill {
+      height: 100%;
+      border-radius: 999px;
+      border-right: 2px solid var(--ink);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .chip {
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+      border: var(--border);
+      border-radius: 999px;
+      background: var(--white);
+      box-shadow: 3px 3px 0px var(--ink);
+    }
+
+    /* Kontak */
+    .contact-wrap {
+      max-width: 740px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 22px 0 30px;
+    }
+
+    .contact-form {
+      padding: 24px;
+      text-align: left;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      background: var(--white);
+      box-shadow: 3px 3px 0px var(--pink);
+    }
+
+    textarea {
+      margin-bottom: 14px;
+      resize: vertical;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 28px 20px 84px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Tombol Ganti Foto */
+    .floating-photo-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 150;
+      background: var(--pink);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 25, 66, 0.65);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 250;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-box {
+      max-width: 520px;
+      width: 100%;
+    }
+
+    .modal-content {
+      padding: 22px;
+    }
+
+    .upload-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 14px 0 20px;
+    }
+
+    .upload-item {
+      background: var(--bg);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .upload-item input[type="file"] {
+      max-width: 210px;
+      font-size: 0.78rem;
+    }
+
+    .toast {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--mint);
+      border: var(--border);
+      box-shadow: var(--shadow-sm);
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-weight: 700;
+      z-index: 300;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .grid-3, .grid-2, .form-row {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.3rem;
+      }
+      .section-title {
+        font-size: 1.2rem;
+      }
+      .nav-links {
+        display: none;
+      }
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .edu-card {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <div class="nav-bar">
+      <a href="#beranda" class="brand pixel-font">
+        <span class="brand-icon">👾</span>
+        LIYA.ARCADE
+      </a>
+      <nav class="nav-links">
+        <a href="#galeri">Galeri</a>
+        <a href="#pendidikan">Pendidikan</a>
+        <a href="#proyek">Quest</a>
+        <a href="#keahlian">Skill</a>
+        <a href="#pengalaman">Exp</a>
+        <a href="#kontak" class="btn btn-pink">Hubungi</a>
+      </nav>
+      <button class="menu-toggle" id="menuBtn" aria-label="Buka Menu">☰</button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#galeri">Galeri Foto</a>
+      <a href="#pendidikan">Pendidikan</a>
+      <a href="#proyek">Proyek / Quest</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#pengalaman">Pengalaman</a>
+      <a href="#kontak" class="btn btn-pink">Hubungi Saya</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="beranda" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="level-pill pixel-font">★ PLAYER 1 READY</div>
+        <h1 class="pixel-font">
+          Membangun dunia digital yang
+          <span class="highlight">seru & berdampak!</span>
+        </h1>
+        <p>
+          Halo! Saya <strong>Dewi Aprillia Harahap (Liya)</strong> — Mahasiswa S1 Sistem Informasi,
+          UI/UX Designer, dan System Analyst di Medan. Menggabungkan kreativitas desain antarmuka
+          dengan analisis sistem informasi yang rapi.
+        </p>
+        <div class="hero-actions">
+          <a href="#proyek" class="btn btn-mint pixel-font" style="font-size:0.75rem;">▶ PRESS START</a>
+          <a href="#kontak" class="btn btn-white">Kontak Langsung</a>
+        </div>
+      </div>
+
+      <!-- Kartu Profil Gaya Game -->
+      <div class="retro-window">
+        <div class="window-bar" style="background: var(--lavender);">
+          <span class="pixel-font">PLAYER_CARD.EXE</span>
+          <div class="win-dots">
+            <span class="dot dot-1"></span>
+            <span class="dot dot-2"></span>
+            <span class="dot dot-3"></span>
+          </div>
+        </div>
+        <div class="profile-body">
+          <div class="avatar-frame">
+            <img id="img-profil" src="img/profil.jpg" alt="Foto Profil Dewi Aprillia" class="profile-img" />
+          </div>
+          <div class="player-name">Dewi Aprillia Harahap</div>
+          <div class="player-class">UI/UX &amp; System Analyst</div>
+          <div class="player-loc">📍 Medan, Sumatera Utara</div>
+
+          <div class="stats-grid">
+            <div class="stat-box" style="background: var(--pink);">
+              <div class="stat-num pixel-font">10+</div>
+              <div class="stat-label">Quests</div>
+            </div>
+            <div class="stat-box" style="background: var(--mint);">
+              <div class="stat-num pixel-font">100%</div>
+              <div class="stat-label">Responsif</div>
+            </div>
+            <div class="stat-box" style="background: var(--sky);">
+              <div class="stat-num pixel-font">LVL 7</div>
+              <div class="stat-label">Semester</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galeri Foto Pribadi -->
+  <section id="galeri">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-badge pixel-font">📸 GALLERY MODE</span>
+        <h2 class="section-title pixel-font">Galeri Foto Pribadi</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="retro-window">
+          <div class="window-bar" style="background: var(--pink);">
+            <span class="pixel-font">IMG_01.JPG</span>
+            <div class="win-dots"><span class="dot dot-1"></span><span class="dot dot-2"></span><span class="dot dot-3"></span></div>
+          </div>
+          <div class="gallery-wrap">
+            <img id="img-foto1" src="img/foto1.jpg" alt="Foto Pribadi 1" class="gallery-img" />
+          </div>
+          <div class="card-body">
+            <h3>Momen &amp; Aktivitas Kampus</h3>
+            <p>Keseharian perkuliahan dan diskusi riset Sistem Informasi.</p>
+          </div>
+        </div>
+
+        <div class="retro-window">
+          <div class="window-bar" style="background: var(--mint);">
+            <span class="pixel-font">IMG_02.JPG</span>
+            <div class="win-dots"><span class="dot dot-1"></span><span class="dot dot-2"></span><span class="dot dot-3"></span></div>
+          </div>
+          <div class="gallery-wrap">
+            <img id="img-foto2" src="img/foto2.jpg" alt="Foto Pribadi 2" class="gallery-img" />
+          </div>
+          <div class="card-body">
+            <h3>Eksplorasi UI/UX &amp; Desain</h3>
+            <p>Merancang antarmuka modern, sistem warna, dan prototipe Figma.</p>
+          </div>
+        </div>
+
+        <div class="retro-window">
+          <div class="window-bar" style="background: var(--sky);">
+            <span class="pixel-font">IMG_03.JPG</span>
+            <div class="win-dots"><span class="dot dot-1"></span><span class="dot dot-2"></span><span class="dot dot-3"></span></div>
+          </div>
+          <div class="gallery-wrap">
+            <img id="img-foto3" src="img/foto3.jpg" alt="Foto Pribadi 3" class="gallery-img" />
+          </div>
+          <div class="card-body">
+            <h3>Pengabdian &amp; Dokumentasi KKN</h3>
+            <p>Dokumentasi kegiatan KKN, publikasi konten, dan pendampingan UMKM.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Riwayat Pendidikan -->
+  <section id="pendidikan">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-badge pixel-font" style="background: var(--yellow);">🎓 STORY MODE</span>
+        <h2 class="section-title pixel-font">Riwayat Pendidikan</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="retro-window edu-card">
+          <div class="edu-badge pixel-font" style="background: var(--mint);">2023—NOW</div>
+          <div>
+            <h3>Universitas Muhammadiyah Sumatera Utara (UMSU)</h3>
+            <p style="font-weight:700; margin:4px 0;">S1 Sistem Informasi — Fakultas Ilmu Komputer dan Teknologi Informasi (FIKTI)</p>
+            <p style="color:var(--muted); font-size:0.92rem; font-weight:600;">
+              Fokus pada Analisis &amp; Perancangan Sistem Informasi, UI/UX Design, Operational CRM, dan Pengembangan Web.
+            </p>
+          </div>
+        </div>
+
+        <div class="retro-window edu-card">
+          <div class="edu-badge pixel-font" style="background: var(--sky);">2020—2023</div>
+          <div>
+            <h3>SMA Negeri 1 Silinda</h3>
+            <p style="color:var(--muted); font-size:0.92rem; font-weight:600; margin-top:4px;">
+              Menyelesaikan pendidikan menengah atas serta aktif mengembangkan minat di bidang teknologi dan desain kreatif.
+            </p>
+          </div>
+        </div>
+
+        <div class="retro-window edu-card">
+          <div class="edu-badge pixel-font" style="background: var(--lavender);">2017—2020</div>
+          <div>
+            <h3>SMP Swasta Silinda</h3>
+            <p style="color:var(--muted); font-size:0.92rem; font-weight:600; margin-top:4px;">
+              Menyelesaikan pendidikan menengah pertama dengan capaian akademik yang baik.
+            </p>
+          </div>
+        </div>
+
+        <div class="retro-window edu-card">
+          <div class="edu-badge pixel-font" style="background: var(--peach);">2011—2017</div>
+          <div>
+            <h3>SDN 101999</h3>
+            <p style="color:var(--muted); font-size:0.92rem; font-weight:600; margin-top:4px;">
+              Menyelesaikan pendidikan sekolah dasar sebagai fondasi awal perjalanan akademik.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proyek Pilihan / Quest Log -->
+  <section id="proyek">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-badge pixel-font" style="background: var(--pink);">🕹️ QUEST LOG</span>
+        <h2 class="section-title pixel-font">Proyek Pilihan</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="retro-window">
+          <div class="window-bar" style="background: var(--yellow);">
+            <span class="pixel-font">QUEST #01</span>
+            <div class="win-dots"><span class="dot dot-1"></span><span class="dot dot-2"></span><span class="dot dot-3"></span></div>
+          </div>
+          <div class="quest-body">
+            <div>
+              <span class="quest-tag" style="background: var(--mint);">Web &amp; Operational CRM</span>
+              <h3>Sistem Layanan Pelanggan Meliakhi Dental Care</h3>
+              <p style="color:var(--muted); font-size:0.9rem; font-weight:600; margin-top:8px;">
+                Sistem informasi layanan pelanggan berbasis web dengan pendekatan Operational CRM dan metode Prototype.
+              </p>
+            </div>
+            <button class="btn btn-mint link-detail" onclick="openModal('Sistem Layanan Pelanggan Meliakhi Dental Care', 'Sistem berbasis web untuk mengelola reservasi perawatan gigi, riwayat layanan pasien, dan tindak lanjut pelanggan secara terstruktur menggunakan pendekatan Operational CRM.', 'PHP, MySQL, HTML, CSS, Metode Prototype')">
+              Lihat Detail →
+            </button>
+          </div>
+        </div>
+
+        <div class="retro-window">
+          <div class="window-bar" style="background: var(--sky);">
+            <span class="pixel-font">QUEST #02</span>
+            <div class="win-dots"><span class="dot dot-1"></span><span class="dot dot-2"></span><span class="dot dot-3"></span></div>
+          </div>
+          <div class="quest-body">
+            <div>
+              <span class="quest-tag" style="background: var(--lavender);">Decision Support System</span>
+              <h3>SPK Manajerial Warung DeDeTaya</h3>
+              <p style="color:var(--muted); font-size:0.9rem; font-weight:600; margin-top:8px;">
+                Perancangan Sistem Pendukung Keputusan manajerial pada usaha kuliner menggunakan metode Weighted Product.
+              </p>
+            </div>
+            <button class="btn btn-sky link-detail" onclick="openModal('SPK Manajerial Warung DeDeTaya', 'Membantu pengambilan keputusan evaluasi operasional dan prioritas menu pada usaha kuliner menggunakan metode Weighted Product (WP).', 'Weighted Product, Analisis Sistem, Publikasi Ilmiah')">
+              Lihat Detail →
+            </button>
+          </div>
+        </div>
+
+        <div class="retro-window">
+          <div class="window-bar" style="background: var(--peach);">
+            <span class="pixel-font">QUEST #03</span>
+            <div class="win-dots"><span class="dot dot-1"></span><span class="dot dot-2"></span><span class="dot dot-3"></span></div>
+          </div>
+          <div class="quest-body">
+            <div>
+              <span class="quest-tag" style="background: var(--pink);">UI/UX &amp; Branding</span>
+              <h3>Prototipe Web UMKM Ulos &amp; Konten Digital</h3>
+              <p style="color:var(--muted); font-size:0.9rem; font-weight:600; margin-top:8px;">
+                Perancangan antarmuka storefront web UMKM Ulos, narasi merek, serta aset grafis media sosial.
+              </p>
+            </div>
+            <button class="btn btn-pink link-detail" onclick="openModal('Prototipe Web UMKM Ulos & Konten Digital', 'Desain antarmuka e-commerce modern untuk memperkenalkan produk Ulos lokal secara menarik dan ramah pengguna.', 'Figma, Canva Pro, UI/UX Prototyping')">
+              Lihat Detail →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Keahlian & Teknologi -->
+  <section id="keahlian">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-badge pixel-font" style="background: var(--mint);">⚡ SKILL TREE</span>
+        <h2 class="section-title pixel-font">Keahlian &amp; Teknologi</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="retro-window">
+          <div class="window-bar" style="background: var(--pink);">
+            <span class="pixel-font">DESIGN &amp; ANALYSIS</span>
+            <div class="win-dots"><span class="dot dot-1"></span><span class="dot dot-2"></span><span class="dot dot-3"></span></div>
+          </div>
+          <div class="skill-body">
+            <div class="skill-row">
+              <div class="skill-head"><span>UI/UX Design (Figma &amp; Canva)</span><span>90 XP</span></div>
+              <div class="xp-track"><div class="xp-fill" style="width:90%; background: var(--pink);"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-head"><span>Analisis Sistem &amp; Operational CRM</span><span>88 XP</span></div>
+              <div class="xp-track"><div class="xp-fill" style="width:88%; background: var(--lavender);"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="retro-window">
+          <div class="window-bar" style="background: var(--sky);">
+            <span class="pixel-font">TECH &amp; DATA</span>
+            <div class="win-dots"><span class="dot dot-1"></span><span class="dot dot-2"></span><span class="dot dot-3"></span></div>
+          </div>
+          <div class="skill-body">
+            <div class="skill-row">
+              <div class="skill-head"><span>Web Dev (HTML, CSS, JS, PHP, MySQL)</span><span>82 XP</span></div>
+              <div class="xp-track"><div class="xp-fill" style="width:82%; background: var(--mint);"></div></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-head"><span>Data Mining &amp; Python (Google Colab)</span><span>78 XP</span></div>
+              <div class="xp-track"><div class="xp-fill" style="width:78%; background: var(--yellow);"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chips">
+        <span class="chip" style="background: var(--pink);">Figma</span>
+        <span class="chip" style="background: var(--yellow);">Canva Pro</span>
+        <span class="chip" style="background: var(--mint);">HTML5 &amp; CSS3</span>
+        <span class="chip" style="background: var(--sky);">JavaScript</span>
+        <span class="chip" style="background: var(--lavender);">PHP &amp; MySQL</span>
+        <span class="chip" style="background: var(--peach);">UML &amp; ERD</span>
+        <span class="chip" style="background: var(--mint);">Operational CRM</span>
+        <span class="chip" style="background: var(--yellow);">Python</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Riwayat Pengalaman -->
+  <section id="pengalaman">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-badge pixel-font" style="background: var(--sky);">🏆 ACHIEVEMENTS</span>
+        <h2 class="section-title pixel-font">Riwayat Pengalaman</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="retro-window">
+          <div class="window-bar" style="background: var(--mint);">
+            <span class="pixel-font">JUL — AGU 2026</span>
+            <div class="win-dots"><span class="dot dot-1"></span><span class="dot dot-2"></span><span class="dot dot-3"></span></div>
+          </div>
+          <div class="card-body">
+            <h3>Divisi PDD (Publikasi, Dekorasi, &amp; Dokumentasi) KKN — Nagori Karangsari, Simalungun</h3>
+            <p style="margin-top:6px;">
+              Bertanggung jawab atas publikasi kegiatan, pembuatan desain konten visual, dekorasi acara, serta dokumentasi seluruh program kerja KKN termasuk workshop literasi digital dan pendampingan UMKM.
+            </p>
+          </div>
+        </div>
+
+        <div class="retro-window">
+          <div class="window-bar" style="background: var(--peach);">
+            <span class="pixel-font">JAN — FEB 2026</span>
+            <div class="win-dots"><span class="dot dot-1"></span><span class="dot dot-2"></span><span class="dot dot-3"></span></div>
+          </div>
+          <div class="card-body">
+            <h3>Kerja Praktik — Biro Kesra Setdaprov Sumatera Utara</h3>
+            <p style="margin-top:6px;">
+              Membantu verifikasi administrasi beasiswa mahasiswa berprestasi serta pengelolaan data hibah sarana pendidikan di Divisi Pendidikan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontak / Co-op Mode -->
+  <section id="kontak">
+    <div class="container contact-wrap">
+      <span class="section-badge pixel-font" style="background: var(--peach);">💌 CO-OP MODE</span>
+      <h2 class="section-title pixel-font">Mari Kolaborasi!</h2>
+      <p style="color:var(--muted); font-weight:600; margin-top:10px;">
+        Tertarik membuat proyek web, sistem informasi, atau desain UI/UX bareng? Kirim pesan di bawah ini!
+      </p>
+
+      <div class="contact-buttons">
+        <!-- Ganti email dan nomor WhatsApp Anda -->
+        <a href="mailto:emailanda@example.com" class="btn btn-pink">✉ Kirim Email</a>
+        <a href="https://wa.me/6281234567890" target="_blank" class="btn btn-mint">💬 WhatsApp</a>
+      </div>
+
+      <div class="retro-window">
+        <div class="window-bar" style="background: var(--yellow);">
+          <span class="pixel-font">SEND_MESSAGE.EXE</span>
+          <div class="win-dots"><span class="dot dot-1"></span><span class="dot dot-2"></span><span class="dot dot-3"></span></div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <input type="text" placeholder="Nama Player / Pengirim" required />
+            <input type="email" placeholder="Alamat Email" required />
+          </div>
+          <textarea rows="4" placeholder="Tulis pesan atau ajakan kolaborasi di sini..." required></textarea>
+          <button type="submit" class="btn btn-sky" style="width:100%;">🚀 Kirim Pesan</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2026 Dewi Aprillia Harahap (Liya) • Retro Pastel Edition ✨
+  </footer>
+
+  <!-- Tombol Ganti Foto Langsung -->
+  <button class="btn floating-photo-btn" onclick="openPhotoModal()">📷 Ganti Foto Saya</button>
+
+  <!-- Modal Ganti Foto -->
+  <div class="modal-overlay" id="photoModal">
+    <div class="retro-window modal-box">
+      <div class="window-bar" style="background: var(--pink);">
+        <span class="pixel-font">UPLOAD_PHOTO.EXE</span>
+        <button onclick="closePhotoModal()" style="background:none;border:none;font-weight:800;font-size:1.2rem;cursor:pointer;">&times;</button>
+      </div>
+      <div class="modal-content">
+        <p style="font-size:0.9rem; font-weight:600; color:var(--muted);">
+          Pilih foto dari laptop Anda. Foto langsung tampil dan tersimpan otomatis di browser ini.
+        </p>
+        <div class="upload-list">
+          <div class="upload-item">
+            <span>Foto Profil</span>
+            <input type="file" accept="image/*" onchange="uploadPhoto(event, 'profil')" />
+          </div>
+          <div class="upload-item">
+            <span>Galeri Foto 1</span>
+            <input type="file" accept="image/*" onchange="uploadPhoto(event, 'foto1')" />
+          </div>
+          <div class="upload-item">
+            <span>Galeri Foto 2</span>
+            <input type="file" accept="image/*" onchange="uploadPhoto(event, 'foto2')" />
+          </div>
+          <div class="upload-item">
+            <span>Galeri Foto 3</span>
+            <input type="file" accept="image/*" onchange="uploadPhoto(event, 'foto3')" />
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; gap:10px;">
+          <button class="btn btn-white" onclick="resetPhotos()">Reset Foto</button>
+          <button class="btn btn-mint" onclick="closePhotoModal()">Selesai</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Detail Proyek -->
+  <div class="modal-overlay" id="projectModal">
+    <div class="retro-window modal-box">
+      <div class="window-bar" style="background: var(--sky);">
+        <span class="pixel-font">QUEST_DETAIL.TXT</span>
+        <button onclick="closeModal()" style="background:none;border:none;font-weight:800;font-size:1.2rem;cursor:pointer;">&times;</button>
+      </div>
+      <div class="modal-content">
+        <h3 id="modalTitle" style="margin-bottom:10px;"></h3>
+        <p id="modalDesc" style="color:var(--muted); font-weight:600; font-size:0.93rem;"></p>
+        <p id="modalTech" style="margin-top:14px; font-weight:700; font-size:0.86rem; background:var(--yellow); display:inline-block; padding:4px 10px; border:2px solid var(--ink); border-radius:8px;"></p>
+        <div style="text-align:right; margin-top:20px;">
+          <button class="btn btn-pink" onclick="closeModal()">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div class="toast" id="toast">Berhasil!</div>
+
+  <script>
+    function createPlaceholder(label, bg1, bg2) {
+      return (
+        "data:image/svg+xml;utf8," +
+        encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450">
+            <defs>
+              <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="${bg1}"/>
+                <stop offset="100%" stop-color="${bg2}"/>
+              </linearGradient>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#g)"/>
+            <rect x="24" y="24" width="552" height="402" fill="none" stroke="#231942" stroke-width="6" stroke-dasharray="12 8"/>
+            <text x="50%" y="47%" fill="#231942" font-family="Courier New, monospace" font-size="26" font-weight="700" text-anchor="middle">${label}</text>
+            <text x="50%" y="58%" fill="#231942" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Klik "Ganti Foto Saya" di kiri bawah</text>
+          </svg>`
+        )
+      );
+    }
+
+    const photoKeys = [
+      { key: "profil", id: "img-profil", label: "PLAYER AVATAR", bg1: "#ffb3e6", bg2: "#ffe98a", fallbackPath: "img/profil.jpg" },
+      { key: "foto1", id: "img-foto1", label: "FOTO PRIBADI 1", bg1: "#8ef5c0", bg2: "#93dcff", fallbackPath: "img/foto1.jpg" },
+      { key: "foto2", id: "img-foto2", label: "FOTO PRIBADI 2", bg1: "#d3c2ff", bg2: "#ffb3e6", fallbackPath: "img/foto2.jpg" },
+      { key: "foto3", id: "img-foto3", label: "FOTO PRIBADI 3", bg1: "#ffe98a", bg2: "#ffc799", fallbackPath: "img/foto3.jpg" },
+    ];
+
+    photoKeys.forEach(({ key, id, label, bg1, bg2, fallbackPath }) => {
+      const imgEl = document.getElementById(id);
+      const saved = localStorage.getItem("retro_photo_" + key);
+      imgEl.onerror = () => {
+        imgEl.onerror = null;
+        imgEl.src = createPlaceholder(label, bg1, bg2);
+      };
+      imgEl.src = saved ? saved : fallbackPath;
+    });
+
+    function uploadPhoto(event, key) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const dataUrl = e.target.result;
+        document.getElementById("img-" + key).src = dataUrl;
+        try {
+          localStorage.setItem("retro_photo_" + key, dataUrl);
+        } catch (err) {}
+        showToast("★ Foto berhasil dipasang!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetPhotos() {
+      photoKeys.forEach(({ key, id, label, bg1, bg2, fallbackPath }) => {
+        localStorage.removeItem("retro_photo_" + key);
+        const imgEl = document.getElementById(id);
+        imgEl.onerror = () => {
+          imgEl.onerror = null;
+          imgEl.src = createPlaceholder(label, bg1, bg2);
+        };
+        imgEl.src = fallbackPath;
+      });
+      showToast("Foto di-reset ke awal.");
+    }
+
+    function openPhotoModal() {
+      document.getElementById("photoModal").classList.add("show");
+    }
+    function closePhotoModal() {
+      document.getElementById("photoModal").classList.remove("show");
+    }
+
+    // Menu Mobile
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    menuBtn.addEventListener("click", () => mobileMenu.classList.toggle("show"));
+    mobileMenu.querySelectorAll("a").forEach((a) =>
+      a.addEventListener("click", () => mobileMenu.classList.remove("show"))
+    );
+
+    // Modal Proyek
+    function openModal(title, desc, tech) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalDesc").textContent = desc;
+      document.getElementById("modalTech").textContent = "Tools: " + tech;
+      document.getElementById("projectModal").classList.add("show");
+    }
+    function closeModal() {
+      document.getElementById("projectModal").classList.remove("show");
+    }
+
+    document.querySelectorAll(".modal-overlay").forEach((overlay) => {
+      overlay.addEventListener("click", function (e) {
+        if (e.target === this) this.classList.remove("show");
+      });
+    });
+
+    // Toast
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3000);
+    }
+
+    // Form Kontak
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      this.reset();
+      showToast("★ Pesan berhasil dikirim!");
+    });
+  </script>
+</body>
+</html>
